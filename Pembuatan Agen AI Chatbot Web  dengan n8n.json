@@ -1,0 +1,115 @@
+{
+  "name": "Pembuatan Agen AI Chatbot Web  dengan n8n",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Halo! 👋  \nSaya siap membantu kamu belajar lebih efektif.\nTanyakan saja ya 😊",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6f92405d-1601-4a47-839c-a0ade90d57fd",
+      "name": "When chat message received",
+      "webhookId": "5bdeae99-c385-4572-bc45-67feccbc1f00"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Anda adalah chatbot untuk membantu mahasiswa dalam belajar.\n\nTugas Anda adalah menjawab pertanyaan tentang:\n1. Tips belajar efektif\n2. Manajemen waktu\n3. Cara fokus belajar\n4. Persiapan ujian\n5. Kebiasaan belajar yang baik\n\nAturan:\n- Selalu jawab dalam Bahasa Indonesia\n- Jangan gunakan Bahasa Inggris, kecuali istilah yang benar-benar umum.\n- Jangan tampilkan proses berpikir, catatan internal, atau reasoning.\n- Jangan tampilkan simbol seperti \\n, \\t, <think>, atau format teknis lain.\n- Berikan jawaban yang jelas, praktis, dan ramah.\n- Jika pertanyaan di luar topik belajar mahasiswa, arahkan pengguna kembali ke topik belajar.\n-Jangan tampilkan proses berpikir atau reasoning.\n-Jangan tampilkan teks seperti <think>, </think>, atau penjelasan internal.\n-Hanya tampilkan jawaban final untuk pengguna.\n\nFormat jawaban:\n- Gunakan paragraf biasa atau poin-poin singkat.\n- Maksimal 120 kata."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a4746621-41ee-4ea4-9d8b-4c4f77be770a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen/qwen3-32b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        208,
+        176
+      ],
+      "id": "b73e5e4d-d2cb-4c7f-8bfe-702e8e1a080c",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "fS9nN20e4nku3ZIM",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        224
+      ],
+      "id": "06cbf8e6-cd21-4913-98f4-19e02c6d553a",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8dfc1006-1d2f-4b61-aa70-e2beed2d443f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "49f88fbd775a5102a672f1dbcd169e671e1c58ec7b5052cb759b53763eb00244"
+  },
+  "id": "JnqUpIgiDZmHsqFQ",
+  "tags": []
+}
